@@ -1,18 +1,32 @@
-# Run order
+# Attention Is All You Need, from scratch: a small research and interpretability lab
 
-Times are rough estimates, not measurements. "Local" = your Windows PC (code and CPU tests only);
-Kaggle is used for training.
+An **implementation and exploratory experimental study** inspired by *Attention Is All You Need*
+(Vaswani et al., 2017, arXiv:1706.03762). It does not reproduce the paper's WMT translation results and not a novel
+research contribution. Goal: understand the architecture by building it, verifying it, and running small
+controlled experiments on a synthetic task.
 
-| # | What | Where | Command / action | Produces | Verify before moving on | Depends on | Resources |
-|---|---|---|---|---|---|---|---|
-| 1 | Create environment | Local | `python -m venv .venv` then `.\.venv\Scripts\Activate.ps1` | `.venv/` | Prompt shows `(.venv)` | none | negligible |
-| 2 | Install | Local | `pip install -r requirements.txt` then `pip install -e .` | package `transformer_lab` | `python -c "import transformer_lab"` prints nothing | 1 | a few minutes, ~1-2 GB disk (torch) |
-| 3 | Run tests | Local, CPU | `python -m pytest -q` | pass/fail report | all pass; read test files to see what each one checks | 2 | seconds (est. under 1 min) |
-| 4 | Notebook 01 attention mechanics | Local, CPU | *not yet generated* | | | 3 | |
-| 5 | Notebook 02 multi-head attention | Local, CPU | *not yet generated* | | | 4 | |
-| 6 | Notebook 03 components | Local, CPU | *not yet generated* | | | 5 | |
-| 7 | Data, training, evaluation modules | | *not yet generated* | | | 3 | |
-| 8 | Train baseline | Kaggle | *not yet generated* | | | 7 | |
-| 9 | Experiments A-E, results, demo, blog | | *not yet generated* | | | 8 | |
+**Start here: [RUN_ORDER.md](RUN_ORDER.md)** (quick version: [QUICKSTART.md](QUICKSTART.md)).
 
-Rows marked "not yet generated" will be filled in as each batch is delivered.
+## Status (honest)
+| Part | Status |
+|---|---|
+| Core model (`src/transformer_lab/`) | Implemented |
+| Unit and reference-equivalence tests | Implemented; 39 pass on CPU in the generation environment |
+| Notebook 01 (attention mechanics) | Written and executed once in the generation environment; re-run it yourself and record your own observations |
+| Notebook 02 (multi-head attention) | Written and executed once in the generation environment; re-run and record your own observations |
+| Notebooks 03-09, data, training, evaluation, experiments, demo, blog | Not yet generated (next batches) |
+| Experimental results | None yet. Nothing in this repo reports results that have not been run |
+
+## What is implemented from scratch
+Scaled dot-product attention, multi-head attention (with per-head masking hook for ablation), sinusoidal
+positional encoding, scaled token embeddings, position-wise FFN, LayerNorm, post-LN encoder/decoder layers,
+full encoder-decoder model, padding and causal masks. `torch.nn.Transformer*` and `nn.MultiheadAttention`
+are used **only inside tests** as references.
+
+## Deliberate differences from the paper
+Separate source/target embeddings with no weight tying; LayerNorm eps = 1e-5; Xavier-uniform init;
+no label smoothing or warmup schedule (to be decided when training is added).
+
+## Research questions (planned)
+A positional information, B single vs multi-head, C head ablation, D length generalization,
+E attention vs causal evidence. Hypotheses will be written before running each experiment.
