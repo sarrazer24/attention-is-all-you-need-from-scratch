@@ -24,6 +24,9 @@ class Transformer(nn.Module):
         for p in self.parameters():
             if p.dim() > 1:
                 nn.init.xavier_uniform_(p)
+        with torch.no_grad():                       # Xavier overwrote the zero pad rows; restore them
+            self.src_emb.tok.weight[pad_idx].zero_()
+            self.tgt_emb.tok.weight[pad_idx].zero_()
 
     def encode(self, src):
         mask = padding_mask(src, self.pad_idx)

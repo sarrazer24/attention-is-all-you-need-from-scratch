@@ -44,3 +44,8 @@ def test_no_positional_encoding_flag_changes_output_not_shape():
     torch.manual_seed(0); a = make(); torch.manual_seed(0); b = make(use_positional_encoding=False)
     s, t = torch.randint(1, 12, (1, 4)), torch.randint(1, 12, (1, 4))
     assert a(s, t).shape == b(s, t).shape and not torch.allclose(a(s, t), b(s, t))
+
+
+def test_pad_embedding_rows_are_zero_after_init():
+    m = make()
+    assert m.src_emb.tok.weight[0].abs().sum() == 0 and m.tgt_emb.tok.weight[0].abs().sum() == 0

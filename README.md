@@ -1,7 +1,7 @@
-# Transformer from scratch: a small research and interpretability lab
+# Attention Is All You Need, from scratch: a small research and interpretability lab
 
 An **implementation and exploratory experimental study** inspired by *Attention Is All You Need*
-(Vaswani et al., 2017, arXiv:1706.03762). It is not a reproduction of the paper's results and not a novel
+(Vaswani et al., 2017, arXiv:1706.03762). It does not reproduce the paper's WMT translation results and not a novel
 research contribution. Goal: understand the architecture by building it, verifying it, and running small
 controlled experiments on a synthetic task.
 
@@ -11,8 +11,11 @@ controlled experiments on a synthetic task.
 | Part | Status |
 |---|---|
 | Core model (`src/transformer_lab/`) | Implemented |
-| Unit and reference-equivalence tests | Implemented; 36 pass on CPU in the generation environment |
-| Data, training, evaluation, notebooks, experiments, demo, blog | Not yet generated (next batches) |
+| Unit and reference-equivalence tests | Implemented; 40 pass on CPU in the generation environment |
+| Notebook 01 (attention mechanics) | Written and executed once in the generation environment; re-run it yourself and record your own observations |
+| Notebook 02 (multi-head attention) | Written and executed once in the generation environment; re-run and record your own observations |
+| Notebook 03 (components) | Written and executed once in the generation environment; re-run and record your own observations |
+| Notebooks 04-09, data, training, evaluation, experiments, demo, blog | Not yet generated (next batches) |
 | Experimental results | None yet. Nothing in this repo reports results that have not been run |
 
 ## What is implemented from scratch
